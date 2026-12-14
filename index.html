@@ -3,18 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Please just Secure 2nd Ave - Westdene / Sophiatown Border</title>
+    <title>Please Just Secure 2nd Ave — Westdene / Sophiatown Border</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent-gold: #f59e0b;
-            --accent-red: #ef4444;
-            --accent-blue: #38bdf8;
-            --accent-emerald: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            
+            /* Accent Colors */
+            --navy: #1e3a8a;
+            --navy-soft: #eff6ff;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --crimson: #dc2626;
+            --crimson-soft: #fef2f2;
+            --emerald: #059669;
+            --emerald-soft: #ecfdf5;
+            --teal: #0d9488;
         }
 
         * {
@@ -24,372 +32,496 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-secondary);
+            line-height: 1.65;
+            padding: 2rem 1rem 4rem;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 860px;
+        .wrapper {
+            max-width: 960px;
             margin: 0 auto;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 2.5rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
         }
 
-        .header-banner {
-            border-bottom: 2px solid var(--accent-gold);
-            padding-bottom: 1.5rem;
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 2.75rem 2.5rem;
             margin-bottom: 1.75rem;
-            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+            position: relative;
+            overflow: hidden;
         }
 
-        .header-banner h1 {
-            color: var(--accent-gold);
-            font-size: 2rem;
-            letter-spacing: -0.025em;
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid #fbbf24;
+            color: #fde68a;
+            font-size: 0.78rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
         }
 
-        .header-banner .sub-loc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 0.4rem;
-            font-weight: 500;
+        .hero h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 0.65rem;
+            color: #ffffff;
         }
 
-        .geo-alert-box {
-            background-color: rgba(239, 68, 68, 0.12);
-            border: 2px solid var(--accent-red);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 2rem;
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 680px;
         }
 
-        .geo-alert-box h3 {
-            color: #fca5a5;
+        /* Critical Geographic Alert Banner */
+        .geo-banner {
+            background-color: var(--crimson-soft);
+            border: 1px solid #fecaca;
+            border-left: 6px solid var(--crimson);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.06);
+        }
+
+        .geo-banner-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #991b1b;
+            font-weight: 800;
             font-size: 1.05rem;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.65rem;
         }
 
-        .geo-alert-box p {
-            margin-bottom: 0.6rem;
-            font-size: 0.95rem;
-            color: #fee2e2;
+        .geo-banner p {
+            color: #7f1d1d;
+            font-size: 0.96rem;
+            margin-bottom: 0.65rem;
         }
 
-        .geo-alert-box p:last-child {
+        .geo-banner p:last-child {
             margin-bottom: 0;
         }
 
-        .geo-alert-box a {
-            color: var(--accent-gold);
-            font-weight: 700;
-            text-decoration: underline;
-        }
-
-        .section-title {
-            color: var(--accent-blue);
-            font-size: 1.35rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            border-left: 4px solid var(--accent-blue);
-            padding-left: 0.75rem;
-        }
-
-        .alert-title {
-            color: var(--accent-red);
-            font-size: 1.35rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            border-left: 4px solid var(--accent-red);
-            padding-left: 0.75rem;
-        }
-
-        .tactical-title {
-            color: var(--accent-emerald);
-            font-size: 1.35rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            border-left: 4px solid var(--accent-emerald);
-            padding-left: 0.75rem;
-        }
-
-        p {
-            margin-bottom: 1.2rem;
-            color: var(--text-main);
-        }
-
-        ol, ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        li {
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
-
-        li strong {
-            color: var(--accent-gold);
-            display: inline;
-        }
-
-        .question-box {
-            background-color: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 8px;
-            padding: 1.25rem;
-            margin: 1.5rem 0;
-        }
-
-        .question-box p {
-            margin-bottom: 0.5rem;
-            color: #e0f2fe;
-        }
-
-        .question-box p:last-child {
-            margin-bottom: 0;
-        }
-
-        .citation-link {
-            color: var(--accent-blue);
-            font-size: 0.85rem;
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--crimson);
+            color: #ffffff !important;
             text-decoration: none;
-            vertical-align: super;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.45rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.35rem;
+            transition: background-color 0.2s ease;
         }
 
-        .citation-link:hover {
-            text-decoration: underline;
+        .map-btn:hover {
+            background-color: #b91c1c;
         }
 
-        .sources-section {
-            margin-top: 3rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.9rem;
+        /* Section Containers */
+        .section-block {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 2.25rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
         }
 
-        .sources-section h3 {
-            color: var(--text-muted);
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
             margin-bottom: 0.75rem;
         }
 
-        .source-card {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0.75rem 1rem;
-            margin-bottom: 0.5rem;
+        .kicker-red { background: var(--crimson-soft); color: var(--crimson); }
+        .kicker-blue { background: var(--navy-soft); color: var(--navy); }
+        .kicker-amber { background: var(--amber-soft); color: var(--amber); }
+        .kicker-green { background: var(--emerald-soft); color: var(--emerald); }
+
+        .section-heading {
+            color: var(--text-primary);
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
         }
 
-        .source-card a {
-            color: var(--accent-blue);
-            font-weight: 600;
-            text-decoration: none;
+        .section-intro {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
         }
 
-        .source-card p {
+        /* Modular Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .info-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--navy);
+            border-radius: 10px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .info-card.accent-red { border-top-color: var(--crimson); }
+        .info-card.accent-blue { border-top-color: #2563eb; }
+        .info-card.accent-amber { border-top-color: var(--amber); }
+        .info-card.accent-green { border-top-color: var(--emerald); }
+
+        .card-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--text-muted);
-            font-size: 0.85rem;
-            margin: 0.25rem 0 0 0;
         }
 
-        .outreach-tag {
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .card-detail {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+
+        .card-detail strong {
+            color: var(--text-primary);
+        }
+
+        /* Highlight Callout Strip */
+        .leverage-strip {
+            background-color: var(--amber-soft);
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+            color: #78350f;
+            font-size: 0.96rem;
+        }
+
+        .leverage-strip strong {
+            color: #92400e;
             display: block;
-            text-align: right;
-            font-style: italic;
-            color: var(--text-muted);
-            margin-top: 2.5rem;
+            font-size: 1.02rem;
+            margin-bottom: 0.35rem;
+        }
+
+        /* Citations & Sources */
+        .cite {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            vertical-align: super;
+            padding: 0 2px;
+        }
+
+        .cite:hover {
+            text-decoration: underline;
+        }
+
+        .sources-box {
+            background-color: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sources-box h3 {
             font-size: 0.95rem;
-            border-top: 1px dashed var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .source-item {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 0.88rem;
+        }
+
+        .source-item strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-style: italic;
             padding-top: 1rem;
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: 0.5rem;
-            }
-            .container {
-                padding: 1.25rem;
-            }
-            .header-banner h1 {
-                font-size: 1.5rem;
-            }
+            body { padding: 1rem 0.65rem 3rem; }
+            .hero { padding: 2rem 1.35rem; }
+            .hero h1 { font-size: 1.75rem; }
+            .section-block { padding: 1.5rem 1.25rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .section-block, .geo-banner, .sources-box { box-shadow: none; break-inside: avoid; }
+            .hero { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div class="wrapper">
 
-    <div class="header-banner">
-        <h1>Please just Secure 2nd Ave</h1>
-        <div class="sub-loc">Westdene (Sophiatown Border Sector) • Johannesburg</div>
-    </div>
+    <!-- HERO HEADER -->
+    <header class="hero">
+        <span class="hero-badge">Community Security &amp; Logistics Briefing</span>
+        <h1>Please Just Secure 2nd Ave</h1>
+        <p>Westdene (Sophiatown Border Sector) • Actionable Countermeasures Against Nighttime Cable Theft</p>
+    </header>
 
-    <div class="geo-alert-box">
-        <h3>Critical Geographic &amp; Logistical Verification for Security Personnel</h3>
-        <p><strong>Target Zone:</strong> 2nd Avenue, Westdene — specifically the western stretch running toward the <strong>Sophiatown border</strong>, intersecting <strong>Dublin Rd, Ludlow Rd, Thornton Rd, and Monmouth Rd</strong>.</p>
-        <p><strong>Do Not Confuse Location:</strong> This is <em>not</em> the Aberdeen Street extension near the Melville border, nor is it near Westdene Dam. Dispatching patrol units to those eastern/central zones puts responders completely off-location. Map verification: <a href="https://tinyurl.com/the-RIGHT-2nd-Ave" target="_blank" rel="noopener noreferrer">https://tinyurl.com/the-RIGHT-2nd-Ave</a></p>
-    </div>
+    <!-- CRITICAL GEOGRAPHIC VERIFICATION -->
+    <section class="geo-banner" aria-label="Critical Location Notice">
+        <div class="geo-banner-header">
+            <span>⚠️ Critical Geographic &amp; Logistical Verification for Security Personnel</span>
+        </div>
+        <p><strong>Exact Target Sector:</strong> 2nd Avenue, Westdene — specifically the western corridor running toward the <strong>Sophiatown border</strong>, intersecting <strong>Dublin Rd, Ludlow Rd, Thornton Rd, and Monmouth Rd</strong>.</p>
+        <p><strong>Operational Warning:</strong> This is <em>not</em> the Aberdeen Street extension near the Melville border, nor is it near Westdene Dam. Dispatching patrol units to eastern or central Westdene puts responders completely off-location.</p>
+        <a href="https://tinyurl.com/the-RIGHT-2nd-Ave" target="_blank" rel="noopener noreferrer" class="map-btn">
+            📍 Verify Exact Street Map (tinyurl.com/the-RIGHT-2nd-Ave)
+        </a>
+    </section>
 
-    <h2 class="alert-title">How insanely possible is it that young electric cable thieves on foot in residential areas can outsmart security guards with the most modern, expensive outfitted, fast vehicle units at night?</h2>
+    <!-- SECTION 1: THE PROBLEM -->
+    <section class="section-block">
+        <span class="section-kicker kicker-red">Part 1 • The Tactical Reality</span>
+        <h2 class="section-heading">How Young Cable Thieves on Foot Outsmart Expensive, Modern Vehicle Patrols at Night</h2>
+        <p class="section-intro">While it seems counterintuitive given the disparity in technology and budget, thieves on foot hold distinct asymmetric advantages over standard mobile patrol vehicles after dark:</p>
 
-    <p>It is highly possible—and happens frequently—for young cable thieves on foot to outsmart modern, heavily equipped mobile security units at night. While it sounds counterintuitive given the disparity in technology and budget, the thieves possess several distinct tactical advantages.</p>
+        <div class="card-grid">
+            <div class="info-card accent-red">
+                <span class="card-num">Factor 01</span>
+                <div class="card-title">Environmental &amp; Terrain Superiority</div>
+                <p class="card-detail"><strong>Vehicle Limits:</strong> Patrol cars are restricted to paved roads and wide alleys. They cannot cross walls, narrow gaps, or dense brush.</p>
+                <p class="card-detail"><strong>Foot &amp; Sub-Surface Access:</strong> Thieves hop fences, vanish into culverts, or work inside underground manholes unseen by passing cars.</p>
+            </div>
 
-    <p>The reasons why foot thieves can evade high-end security vehicles come down to asymmetric advantages:</p>
+            <div class="info-card accent-red">
+                <span class="card-num">Factor 02</span>
+                <div class="card-title">Stealth vs. High Patrol Visibility</div>
+                <p class="card-detail"><strong>Loud &amp; Bright Patrols:</strong> Reflective decals, flashing lights, and engine noise warn thieves blocks in advance.</p>
+                <p class="card-detail"><strong>Total Darkness:</strong> Stationary thieves in dark clothing behind bushes or ditches are nearly invisible even to spotlights.</p>
+            </div>
 
-    <ol>
-        <li>
-            <strong>1. Environmental and Terrain Superiority</strong><br>
-            <strong>Vehicle Limitations:</strong> High-speed security vehicles are restricted to paved roads, wide alleys, and open terrain. They cannot drive over high walls, through narrow pedestrian gaps, or across dense brush.<br>
-            <strong>Foot Mobility:</strong> Thieves on foot can easily hop fences, disappear into drainage culverts, squeeze through broken walls, or hide in thick foliage where a vehicle simply cannot go.<br>
-            <strong>Sub-surface Access:</strong> Cable thieves are often already working inside trenches or underground manholes. A passing patrol vehicle cannot see them without the guards physically exiting the vehicle to inspect the ground.
-        </li>
-        <li>
-            <strong>2. Stealth and Visibility (The Element of Surprise)</strong><br>
-            <strong>High Visibility of Patrols:</strong> Modern security units are highly visible. They feature reflective decals, flashing security lights, and loud engine noises. Thieves can see and hear them coming from blocks away, giving them ample time to hide or scatter.<br>
-            <strong>Low Visibility of Thieves:</strong> Thieves operate in total darkness, wear dark clothing, and blend into the shadows. At night, a stationary person hiding behind a bush or in a ditch is incredibly difficult to spot from a moving vehicle, even with high-powered spotlights.
-        </li>
-        <li>
-            <strong>3. Asymmetric Scouting and Networks</strong><br>
-            <strong>Lookouts ("Spotters"):</strong> Cable theft syndicates rarely send thieves in blindly. They position young spotters at key intersections. These spotters track the security vehicles' routes and text or radio the ground crew when the coast is clear.<br>
-            <strong>Predictable Routes:</strong> Even the most modern security companies often follow predictable patrol patterns or geofenced routes, making it easy for thieves to map out their "windows of opportunity."
-        </li>
-        <li>
-            <strong>4. Reaction Time vs. Operational Friction</strong><br>
-            <strong>The "Stop and Dismount" Delay:</strong> When a vehicle unit spots a suspect, the guards must safely brake, park, unbuckle, exit the vehicle, and draw weapons or flashlights.<br>
-            <strong>Instant Flight:</strong> A thief on foot is already in a state of maximum agility. By the time a guard's feet hit the pavement, a young, fit thief has already gained a 10-to-20-second head start into an un-navigable dark zone.
-        </li>
-        <li>
-            <strong>5. Weaponizing the Assets</strong><br>
-            <strong>Over-reliance on Tech:</strong> Security companies sometimes over-rely on the vehicle itself. If the vehicle lacks thermal imaging/FLIR cameras or integrated drone support, the "expensive outfit" amounts to nothing more than a fast car in a dark maze.
-        </li>
-    </ol>
+            <div class="info-card accent-red">
+                <span class="card-num">Factor 03</span>
+                <div class="card-title">Asymmetric Scouting ("Spotters")</div>
+                <p class="card-detail"><strong>Lookout Networks:</strong> Syndicates station spotters at key corners to track vehicle routes and radio ground crews when clear.</p>
+                <p class="card-detail"><strong>Predictable Loops:</strong> Geofenced or routine patrol intervals let thieves map exact windows of opportunity.</p>
+            </div>
 
-    <h2 class="section-title">But surely. Given the investments and payments from residents and security customers, there MUST be a solution to combat this problem frequently. Provide highly effective insights that work all the time.</h2>
+            <div class="info-card accent-red">
+                <span class="card-num">Factor 04</span>
+                <div class="card-title">Reaction Time vs. Dismount Delay</div>
+                <p class="card-detail"><strong>Operational Friction:</strong> Guards must brake, park, unbuckle, exit, and draw gear.</p>
+                <p class="card-detail"><strong>Instant Flight:</strong> An agile thief on foot gains a 10-to-20-second head start into dark, un-navigable zones before boots hit the tar.</p>
+            </div>
 
-    <p>While it is completely understandable to feel that high investments from paying residents should guarantee a foolproof solution, the hard truth in security infrastructure is that no single tactic works "all the time." Security is an evolving arms race.</p>
-    <p>However, when modern security companies shift their focus from reactive patrolling (driving around in fast cars) to proactive, technology-driven containment, they drastically drive down the success rate of thieves.</p>
-    <p>The most highly effective, modern insights and solutions that yield the highest success rates include:</p>
+            <div class="info-card accent-red">
+                <span class="card-num">Factor 05</span>
+                <div class="card-title">Over-Reliance on the Vehicle</div>
+                <p class="card-detail"><strong>Blind Speed:</strong> Without thermal/FLIR imaging or drone integration, an expensive patrol vehicle is just a fast car operating inside a dark maze.</p>
+            </div>
+        </div>
+    </section>
 
-    <ol>
-        <li>
-            <strong>1. Thermal and Infrared Drone Infrastructure</strong><br>
-            <strong>The Solution:</strong> Instead of relying on ground visibility, security providers deploy automated drone docking stations (Drones-in-a-Box).<br>
-            <strong>Why it Works:</strong> Aerial drones equipped with FLIR (Forward-Looking Infrared) thermal cameras completely eliminate the thieves' advantage of darkness. A thief hiding in thick brush or a ditch glows brightly on a thermal screen. Drones can track a suspect on foot effortlessly, guiding ground units directly to their exact coordinates without losing sight of them.
-        </li>
-        <li>
-            <strong>2. Live Cable Alarm Systems and Fiber Monitoring</strong><br>
-            <strong>The Solution:</strong> Installing advanced telemetry systems directly onto the electrical and infrastructure grids (such as fiber-optic sensing cables or low-voltage monitoring alarms).<br>
-            <strong>Why it Works:</strong> The second a cable is cut or even tampered with, a silent alarm triggers instantaneously at the security control room, pinpointing the exact GPS coordinate of the breach. This eliminates the "lag time" of waiting for a guard to stumble across the crime scene, allowing ground units to cut off escape routes immediately.
-        </li>
-        <li>
-            <strong>3. Smart AI CCTV and Perimeter Analytics</strong><br>
-            <strong>The Solution:</strong> Upgrading neighborhood cameras from standard video to AI-driven analytical cameras placed at strategic entry, exit, and high-risk zones.<br>
-            <strong>Why it Works:</strong> These systems use machine learning to detect human movement or loitering in restricted areas at night. The moment a human silhouette is detected, it alerts operators before the theft even begins, allowing security to ambush the thieves while they are still setting up.
-        </li>
-        <li>
-            <strong>4. Layered K9 Integration</strong><br>
-            <strong>The Solution:</strong> Pairing modern vehicle units with trained tracking K9s (dogs).<br>
-            <strong>Why it Works:</strong> This is the ultimate counter to a thief's foot mobility. While a guard in heavy gear cannot chase a young thief over fences or through dense bushes in the dark, a tracking dog relies on scent, moves incredibly fast in difficult terrain, and effectively neutralises the thief's environmental advantages.
-        </li>
-        <li>
-            <strong>5. Tactical De-escalation of Vehicle Dominance</strong><br>
-            <strong>The Solution:</strong> Shifting from highly visible patrol vehicles to a "mixed fleet" that includes covert, stationary observation posts and silent electric bikes or golf carts.<br>
-            <strong>Why it Works:</strong> By removing the flashing lights and loud engines, security units strip away the thieves' ability to track the guards' movements, completely reclaiming the element of surprise.
-        </li>
-    </ol>
+    <!-- SECTION 2: PROACTIVE SOLUTIONS -->
+    <section class="section-block">
+        <span class="section-kicker kicker-blue">Part 2 • Proactive Containment</span>
+        <h2 class="section-heading">Modern Solutions That Shift Security from Reactive Driving to High-Success Interception</h2>
+        <p class="section-intro">No single tactic works 100% of the time in an evolving security arms race, but shifting from aimless driving to proactive, tech-driven containment drastically cuts theft success rates:</p>
 
-    <h2 class="section-title">Thank You, but does this mean security companies will now necessarily tax residents again with higher premiums to improve safety and direly needed security??</h2>
+        <div class="card-grid">
+            <div class="info-card accent-blue">
+                <span class="card-num">Solution 01</span>
+                <div class="card-title">Thermal &amp; Infrared Drones</div>
+                <p class="card-detail"><strong>How it Works:</strong> Automated Drones-in-a-Box with FLIR thermal cameras erase the cover of darkness—human heat signatures glow brightly in brush or ditches, guiding ground units straight to suspects.</p>
+            </div>
 
-    <p>It is incredibly frustrating to think that after paying high monthly premiums, residents might be asked to pay even more just to get the basic security they were promised.</p>
-    <p>The direct answer is no, security companies do not necessarily have to raise your individual premiums to implement these solutions. In a highly competitive market like Johannesburg, aggressively raising prices often backfires on security providers, causing residents to switch to rivals.</p>
-    <p>Instead of blanket premium hikes, security companies typically fund these infrastructure upgrades through alternative financial models and operational shifts:</p>
+            <div class="info-card accent-blue">
+                <span class="card-num">Solution 02</span>
+                <div class="card-title">Live Cable Telemetry Alarms</div>
+                <p class="card-detail"><strong>How it Works:</strong> Fiber-optic sensing and low-voltage line alarms trigger silent control-room alerts the instant a cable is tampered with, pinpointing exact GPS coordinates so units block exits immediately.</p>
+            </div>
 
-    <ol>
-        <li>
-            <strong>1. Reallocation of Existing Budgets (Efficiency Gains)</strong><br>
-            High-speed, heavy-duty patrol vehicles are incredibly expensive to run. They consume massive amounts of fuel, require constant maintenance, and depreciate rapidly.<br>
-            By shifting away from constant, aimless driving toward static, covert setups, the company drastically slashes its fuel and vehicle maintenance bills. Those savings are directly reinvested into tech like AI software and line-drop alarms.
-        </li>
-        <li>
-            <strong>2. The Community "Capital Expenditure" (CapEx) Model</strong><br>
-            Rather than raising monthly premiums permanently, security companies often partner with an active Residents Association (RA) or street committee for a one-off crowdfunding project.<br>
-            For example, the residents might collectively fund the hardware cost of three or four strategic AI cameras at key intersections, while the security company absorbs the cost of monitoring them for free as part of their service level agreement. This keeps monthly fees flat while permanently upgrading the street's safety.
-        </li>
-        <li>
-            <strong>3. Market Share Acquisition as a Business Strategy</strong><br>
-            In Joburg, security is a volume game. If a company like SCP, Beagle, or CSS steps up and successfully locks down 2nd Avenue using advanced tech without raising prices, word spreads instantly.<br>
-            The company recovers its technology investment by signing up all the neighboring homes who are currently with underperforming competitors. The tech pays for itself through new client acquisitions, not by squeezing existing ones.
-        </li>
-        <li>
-            <strong>4. Hardware Financing and Tech Leasing</strong><br>
-            Modern security infrastructure (like thermal cameras or drone-in-a-box solutions) is rarely bought upfront. Security providers lease this technology through specialized security-financing firms.<br>
-            The monthly lease cost of an automated camera system is often significantly lower than the salary, clothing, and vehicle costs of hiring additional physical guards to watch the same area.
-        </li>
-    </ol>
+            <div class="info-card accent-blue">
+                <span class="card-num">Solution 03</span>
+                <div class="card-title">Smart AI Perimeter Analytics</div>
+                <p class="card-detail"><strong>How it Works:</strong> AI-upgraded cameras at high-risk entry and exit zones detect human silhouettes loitering at night, alerting operators before cutting even starts.</p>
+            </div>
 
-    <p><strong>What the Community Can Do to Protect Their Pockets:</strong></p>
-    <p>To ensure you aren't unfairly taxed, the 2nd Avenue community has significant leverage. You can demand a meeting with your dominant provider and push for an Outcome-Based Contract. Remind them that you are paying for crime prevention, not for kilometres driven. If they cannot secure the street with their current budget, the community can collectively threaten to move their contracts to a provider willing to deploy modern, tech-driven tactics within the standard premium rate.</p>
+            <div class="info-card accent-blue">
+                <span class="card-num">Solution 04</span>
+                <div class="card-title">Layered K9 Tracking Units</div>
+                <p class="card-detail"><strong>How it Works:</strong> Trained tracking dogs neutralize foot mobility—navigating fences, alleys, and dark terrain by scent far faster than guards in heavy gear.</p>
+            </div>
 
-    <h2 class="tactical-title">Tactical Containment Plan for the RIGHT 2nd Avenue (Dublin Rd, Ludlow Rd, Thornton Rd &amp; Monmouth Rd)</h2>
+            <div class="info-card accent-blue">
+                <span class="card-num">Solution 05</span>
+                <div class="card-title">Covert, Silent Fleet Tactics</div>
+                <p class="card-detail"><strong>How it Works:</strong> Replacing noisy, flashing patrol cars with stationary covert lookouts and silent electric bikes strips spotters of visibility and restores the element of surprise.</p>
+            </div>
+        </div>
+    </section>
 
-    <p>Because this stretch of 2nd Avenue sits on the western side of Westdene bordering <strong>Sophiatown</strong>—intersected by major arterials like <strong>Thornton Road</strong> and residential cross-streets <strong>Dublin, Ludlow, and Monmouth Roads</strong>—thieves are not using a dam or eastern Melville avenues. Instead, they use high-speed arterial escape routes toward Sophiatown/Westbury, cross-street intersections, and residential side alleys.</p>
-    <p>To stop the epidemic frequency at night without raising resident premiums, security logistics must lock down this exact four-intersection corridor:</p>
+    <!-- SECTION 3: PROTECTING RESIDENTS FROM PREMIUM HIKES -->
+    <section class="section-block">
+        <span class="section-kicker kicker-amber">Part 3 • Financial Accountability</span>
+        <h2 class="section-heading">Why Security Companies Do Not Need to Tax Residents With Higher Monthly Premiums</h2>
+        <p class="section-intro">Paying residents should not be billed extra for basic safety. In Johannesburg's competitive security market, providers fund smarter infrastructure through operational reallocation rather than blanket fee hikes:</p>
 
-    <ol>
-        <li>
-            <strong>1. Intersection Pinch-Points at Thornton, Dublin, Ludlow &amp; Monmouth Roads</strong><br>
-            <strong>The Strategy:</strong> Security vehicles must stop driving endlessly up and down 2nd Avenue with flashing lights. Instead, units should stage covertly at the key cross-arterials—specifically <strong>Thornton Road</strong> (the primary fast-exit corridor toward Sophiatown) and the cross-blocks at <strong>Dublin, Ludlow, and Monmouth Roads</strong>.<br>
-            <strong>How it works without cost hikes:</strong> It uses the exact same patrol vehicles already on shift, but turns them into a silent containment net. When an alert triggers, units immediately seal off the Thornton Road and cross-street exits within seconds rather than chasing suspects from behind.
-        </li>
-        <li>
-            <strong>2. "Black Screen" AI Camera Analytics on Corner Properties</strong><br>
-            <strong>The Strategy:</strong> Equip existing street-facing CCTV cameras on corner properties at <strong>2nd Ave &amp; Dublin Rd</strong>, <strong>Ludlow Rd</strong>, <strong>Thornton Rd</strong>, and <strong>Monmouth Rd</strong> with AI human-detection firmware. <a href="#ref-1" class="citation-link">[1]</a> <a href="#ref-2" class="citation-link">[2]</a><br>
-            <strong>How it works without cost hikes:</strong> Cameras operate in "black screen" mode at night—operators see nothing until a human silhouette loiters near a pole or pavement trench between midnight and 04:00. This alerts dispatchers before a single wire is cut, giving them the exact corner intersection.
-        </li>
-        <li>
-            <strong>3. Silent Line-Drop Relays on the Western Feeder Boxes</strong><br>
-            <strong>The Strategy:</strong> Install low-cost voltage drop relays on the distribution boxes servicing the blocks between <strong>Dublin Road and Monmouth Road</strong>. <a href="#ref-1" class="citation-link">[1]</a> <a href="#ref-2" class="citation-link">[2]</a><br>
-            <strong>How it works without cost hikes:</strong> The instant a cable is severed, a silent alarm pinpoints the exact block segment (e.g., between Ludlow and Thornton), allowing staged vehicles on Thornton Road to cut off foot escape toward Sophiatown immediately.
-        </li>
-        <li>
-            <strong>4. Cross-Property Motion Illumination Along the Four-Block Stretch</strong><br>
-            <strong>The Strategy:</strong> Residents between <strong>Dublin Rd and Monmouth Rd</strong> coordinate overlapping, outward-facing solar LED motion floodlights illuminating the pavement and pole bases. <a href="#ref-1" class="citation-link">[1]</a><br>
-            <strong>How it works without cost hikes:</strong> Completely bypasses security company budgets. Thieves moving along 2nd Avenue trigger a domino effect of bright light from house to house, stripping away their darkness and making them visible to Thornton Road traffic and patrols.
-        </li>
-        <li>
-            <strong>5. Targeted City Power Lobbying for ABC (Aluminium) Cable Overhaul</strong><br>
-            <strong>The Strategy:</strong> The street committee logs coordinated, high-priority infrastructure requests with City Power specifically for <strong>2nd Avenue (between Dublin and Monmouth Roads)</strong> to replace copper lines with Aerial Bundled Conductor (ABC) aluminium cabling. <a href="#ref-1" class="citation-link">[1]</a><br>
-            <strong>How it works without cost hikes:</strong> Funded by municipal capital budgets, not residents. Aluminium carries zero scrap value—once syndicates discover the copper is gone from this stretch, the night raids stop permanently.
-        </li>
-    </ol>
+        <div class="card-grid">
+            <div class="info-card accent-amber">
+                <span class="card-num">Model 01</span>
+                <div class="card-title">Fuel &amp; Fleet Budget Reallocation</div>
+                <p class="card-detail">Constant high-speed driving burns massive fuel and maintenance budgets. Shifting to static covert staging slashes vehicle costs, freeing funds for AI software and line-drop relays.</p>
+            </div>
 
-    <div class="sources-section">
+            <div class="info-card accent-amber">
+                <span class="card-num">Model 02</span>
+                <div class="card-title">One-Off Community CapEx</div>
+                <p class="card-detail">Street committees can co-fund hardware for a handful of corner AI cameras once, while the security provider absorbs ongoing control-room monitoring at zero extra monthly fee.</p>
+            </div>
+
+            <div class="info-card accent-amber">
+                <span class="card-num">Model 03</span>
+                <div class="card-title">Market Share Growth</div>
+                <p class="card-detail">Security is a volume business. A provider that visibly locks down 2nd Ave without raising rates wins neighboring households away from underperforming rivals.</p>
+            </div>
+
+            <div class="info-card accent-amber">
+                <span class="card-num">Model 04</span>
+                <div class="card-title">Tech Leasing Over Guard Payroll</div>
+                <p class="card-detail">Leasing automated analytical cameras costs significantly less per month than deploying extra physical guards and patrol vehicles.</p>
+            </div>
+        </div>
+
+        <div class="leverage-strip">
+            <strong>Community Leverage: Demand an Outcome-Based Agreement</strong>
+            Remind your dominant provider that residents pay for <em>crime prevention</em>, not kilometres driven. If they refuse to adapt tactics within existing budgets, the block can collectively migrate contracts to a provider willing to deploy modern containment at standard rates.
+        </div>
+    </section>
+
+    <!-- SECTION 4: SPECIFIC TACTICAL PLAN FOR THE RIGHT 2ND AVE -->
+    <section class="section-block">
+        <span class="section-kicker kicker-green">Part 4 • Localized Action Plan</span>
+        <h2 class="section-heading">Tactical Containment for the RIGHT 2nd Avenue (Dublin, Ludlow, Thornton &amp; Monmouth Roads)</h2>
+        <p class="section-intro">Because this western stretch of 2nd Avenue borders <strong>Sophiatown</strong> and is crossed by <strong>Thornton, Dublin, Ludlow, and Monmouth Roads</strong>, thieves rely on rapid arterial exits toward Sophiatown/Westbury and residential cross-blocks. Containment must seal this exact four-intersection grid without raising resident costs:</p>
+
+        <div class="card-grid">
+            <div class="info-card accent-green">
+                <span class="card-num">Tactic 01</span>
+                <div class="card-title">Intersection Pinch-Points</div>
+                <p class="card-detail"><strong>Action:</strong> Stop predictable laps on 2nd Ave. Stage covert units at <strong>Thornton Road</strong> (the primary Sophiatown exit corridor) and cross-streets <strong>Dublin, Ludlow, and Monmouth</strong> to seal escape routes within seconds of an alert.</p>
+            </div>
+
+            <div class="info-card accent-green">
+                <span class="card-num">Tactic 02</span>
+                <div class="card-title">"Black Screen" Corner AI Cameras</div>
+                <p class="card-detail"><strong>Action:</strong> Upgrade existing corner CCTV at <strong>2nd Ave &amp; Dublin, Ludlow, Thornton, and Monmouth</strong> with AI human-detection firmware.<a href="#ref-1" class="cite">[1]</a><a href="#ref-2" class="cite">[2]</a> Screens stay dark until a human loiters near a pole or trench between 00:00 and 04:00.</p>
+            </div>
+
+            <div class="info-card accent-green">
+                <span class="card-num">Tactic 03</span>
+                <div class="card-title">Silent Western Feeder Relays</div>
+                <p class="card-detail"><strong>Action:</strong> Mount low-cost voltage drop relays on distribution boxes serving the blocks between <strong>Dublin and Monmouth Roads</strong>.<a href="#ref-1" class="cite">[1]</a><a href="#ref-2" class="cite">[2]</a> Any cut triggers an instant block-specific alert so Thornton Rd units cut off foot escape immediately.</p>
+            </div>
+
+            <div class="info-card accent-green">
+                <span class="card-num">Tactic 04</span>
+                <div class="card-title">Four-Block Motion Illumination</div>
+                <p class="card-detail"><strong>Action:</strong> Residents between <strong>Dublin and Monmouth Roads</strong> install overlapping outward-facing solar LED motion floodlights.<a href="#ref-1" class="cite">[1]</a> Thieves trigger a sequential wave of light down the pavement, stripping away their cover.</p>
+            </div>
+
+            <div class="info-card accent-green">
+                <span class="card-num">Tactic 05</span>
+                <div class="card-title">City Power ABC Aluminium Overhaul</div>
+                <p class="card-detail"><strong>Action:</strong> Lobby City Power specifically for <strong>2nd Ave (Dublin to Monmouth)</strong> to replace copper lines with Aerial Bundled Conductor (ABC) aluminium.<a href="#ref-1" class="cite">[1]</a> Funded by municipal budgets—zero scrap value ends syndicate raids permanently.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFERENCE SOURCES -->
+    <section class="sources-box" aria-label="Reference Sources">
         <h3>Reference Sources</h3>
-        <div class="source-card" id="ref-1">
-            <a href="#">ProtectionWeb</a>
-            <p>How Johannesburg residents are protecting their power lines: “We pay about R450 a month to a security company that not only patrols our boxes and substations, but keeps them under lock and key...”</p>
+        <div class="source-grid">
+            <div class="source-item" id="ref-1">
+                <strong>ProtectionWeb</strong>
+                <span>How Johannesburg residents are protecting their power lines: <em>“We pay about R450 a month to a security company that not only patrols our boxes and substations, but keeps them under lock and key...”</em></span>
+            </div>
+            <div class="source-item" id="ref-2">
+                <strong>Protea Coin Security</strong>
+                <span>Pre-empting cable theft: <em>Detects digging or movement, distinguishes from traffic/people, and transmits location/identity alarms to control rooms or cellphones.</em></span>
+            </div>
+            <div class="source-item">
+                <strong>DigitFMS</strong>
+                <span>Copper Cable Theft Prevention for SA Sites: <em>Beams, fence sensors and camera analytics that recognise people and vehicles can raise an alarm while intruders are still at the fence line.</em></span>
+            </div>
         </div>
-        <div class="source-card" id="ref-2">
-            <a href="#">Protea Coin Security</a>
-            <p>Pre-empting cable theft: Detects digging or movement, distinguishes from traffic/people, and transmits location/identity alarms to control rooms or cellphones...</p>
-        </div>
-        <div class="source-card">
-            <a href="#">DigitFMS</a>
-            <p>Copper Cable Theft Prevention for SA Sites: Beams, fence sensors and camera analytics that recognise people and vehicles can raise an alarm while intruders are still at the fence line...</p>
-        </div>
-    </div>
+    </section>
 
-    <span class="outreach-tag">A concerned personal marketing outreach</span>
+    <footer class="footer-note">
+        A concerned personal marketing outreach
+    </footer>
 
 </div>
 
